@@ -1,0 +1,81 @@
+@startuml
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+skinparam padding 6
+start
+:选择简历文件（PDF / DOCX）;
+:格式与大小校验 → 上传 OSS → 提取文本;
+if (提取到有效文本？) then (否)
+  :提示扫描版简历，请上传可复制文本的版本;
+  stop
+else (是)
+endif
+:截断至 8000 字，组装提示词（关闭思考模式）;
+:调用大模型（流式 SSE）;
+if (输出合法 JSON？) then (是)
+  :保存结构化内容，状态 = 已解析;
+  :SSE done，跳转简历详情;
+  stop
+else (否)
+  :截断 → max_tokens 翻倍重试\n空响应 → 非流式降级;
+  if (最终成功？) then (是)
+    :保存结构化内容，状态 = 已解析;
+  else (否)
+    :标记解析失败（状态 4）;
+    :进入后台重试（45s / 120s）;
+  endif
+endif
+stop
+@enduml

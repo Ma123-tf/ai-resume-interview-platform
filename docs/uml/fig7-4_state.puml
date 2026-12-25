@@ -1,0 +1,75 @@
+@startuml
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+[*] --> 进行中 : 创建会话
+进行中 : entry / 生成第一道问题
+进行中 : 记录问题数 questionCount
+进行中 --> 进行中 : 提交回答 / 生成追问
+进行中 --> 已结束 : 结束面试
+已结束 : entry / 生成四维复盘报告
+已结束 --> 已结束 : 重复结束（幂等，返回已有报告）
+已结束 --> [*]
+
+note right of 已结束
+  四个维度：表达能力、技术深度、
+  逻辑清晰度、岗位匹配度
+  零作答时本地生成 0 分报告
+end note
+
+note left of 进行中
+  已结束的会话
+  拒绝新的回答写入
+end note
+@enduml

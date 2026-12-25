@@ -1,0 +1,102 @@
+@startuml
+left to right direction
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+skinparam nodesep 12
+skinparam ranksep 22
+actor "访客" as Guest
+actor "普通用户" as User
+actor "会员用户" as VIP
+actor "管理员" as Admin
+
+rectangle "面试帮平台" {
+  usecase "注册 / 登录" as UC01
+  usecase "上传并解析简历" as UC02
+  usecase "AI 优化简历" as UC03
+  usecase "岗位匹配" as UC04
+  usecase "导出 PDF 简历" as UC05
+  usecase "浏览题库与岗位" as UC06
+  usecase "发起模拟面试" as UC07
+  usecase "多轮问答" as UC08
+  usecase "结束面试并生成复盘" as UC09
+  usecase "会员下单与支付" as UC10
+  usecase "发布面试心得" as UC11
+  usecase "点赞与评论" as UC12
+  usecase "后台管理" as UC13
+  usecase "文本提取" as UC14
+  usecase "调用大模型" as UC15
+  usecase "四维评分归一化" as UC16
+  usecase "模拟支付" as UC17
+}
+
+Guest --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC06
+User --> UC07
+User --> UC08
+User --> UC09
+User --> UC10
+User --> UC11
+User --> UC12
+VIP --> UC05
+Admin --> UC13
+
+UC02 ..> UC14 : <<include>>
+UC03 ..> UC15 : <<include>>
+UC09 ..> UC16 : <<include>>
+UC10 ..> UC17 : <<include>>
+@enduml

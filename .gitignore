@@ -1,0 +1,31 @@
+# ===== 操作系统与编辑器 =====
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# ===== 构建产物与依赖 =====
+back/target/
+front/node_modules/
+front/dist/
+*.log
+
+# ===== 本地运行数据、临时文件与个人备份 =====
+.tmp/
+back/logs/
+back/config/*
+!back/config/application-dev.example.yml
+front/config/
+
+# ===== 本地敏感配置 =====
+.env
+.env.*
+!/.env.example
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# ===== 个人报告/论文类材料，不纳入公开仓库 =====
+/*.docx
+/*.pdf

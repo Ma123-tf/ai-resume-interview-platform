@@ -1,0 +1,91 @@
+@startuml
+top to bottom direction
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+package "前端（浏览器）" {
+  [页面 views] as F1
+  [公共组件] as F2
+  [请求层 request.js / resumeStream.js] as F3
+}
+
+package "后端（Spring Boot 应用）" {
+  [Controller 层] as C1
+  [Service 层] as C2
+  [Mapper 层] as C3
+  [安全拦截器] as C4
+  [AiClient] as C5
+  [OssService] as C6
+}
+
+node "MySQL 8" as DB
+node "Redis" as RD
+node "阿里云 OSS" as OSS
+node "DeepSeek API" as LLM
+node "阿里云 NLS" as NLS
+
+F1 --> F2
+F1 --> F3
+F3 --> C1 : HTTP /api
+C4 ..> C1 : 鉴权
+C1 --> C2
+C2 --> C3
+C2 --> C5
+C2 --> C6
+C3 --> DB : JDBC
+C2 --> RD : 令牌 / 额度
+C6 --> OSS : HTTPS
+C5 --> LLM : HTTPS
+C2 --> NLS : 签名换取 Token
+F3 --> NLS : WSS 实时语音
+@enduml

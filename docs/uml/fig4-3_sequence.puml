@@ -1,0 +1,84 @@
+@startuml
+autonumber
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+actor "用户" as U
+participant "前端 Vue" as FE
+participant "后端服务\n(Controller / Service)" as S
+participant "OssService" as OSS
+participant "文本提取\n(PDFBox / POI)" as X
+participant "DeepSeek API" as LLM
+database "MySQL" as DB
+
+U -> FE : 选择简历文件
+FE -> S : POST /api/resume/parse/stream
+S -> OSS : 上传文件
+OSS --> S : 文件 URL
+S -> DB : 新增 resume（status=0）
+S -> X : 提取文本
+X --> S : 纯文本
+S -> S : 截断至 8000 字，组装提示词
+S -> LLM : 流式请求（maxTokens=1800）
+loop 流式返回
+  LLM --> S : delta.content
+  S --> FE : SSE start / delta
+  FE --> U : 阶段与字数进度
+end
+LLM --> S : 完整输出
+S -> S : 校验 JSON（失败则降级 / 重试）
+S -> DB : 保存结构化内容，status=2
+S --> FE : SSE done
+FE --> U : 展示结构化简历
+@enduml

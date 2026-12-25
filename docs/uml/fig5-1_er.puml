@@ -1,0 +1,84 @@
+@startuml
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 32
+left to right direction
+hide circle
+
+rectangle "user 用户" as user
+rectangle "resume 简历" as resume
+rectangle "interview_session 面试会话" as session
+rectangle "interview_message 面试消息" as msg
+rectangle "jd_info 岗位" as jd
+rectangle "resume_jd_match 匹配记录" as match
+rectangle "member_order 会员订单" as order
+rectangle "community_post 帖子" as post
+rectangle "community_comment 评论" as comment
+rectangle "community_post_like 点赞" as like
+
+user ||--o{ resume : 拥有
+user ||--o{ session : 发起
+session ||--o{ msg : 包含
+user ||--o{ order : 下单
+user ||--o{ post : 发布
+post ||--o{ comment : 评论
+user ||--o{ comment : 发表
+post ||--o{ like : 点赞
+user ||--o{ like : 点赞
+resume ||--o{ match : 匹配
+jd ||--o{ match : 被匹配
+@enduml

@@ -1,0 +1,109 @@
+@startuml
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam arrowColor #3155E0
+skinparam arrowFontSize 11
+skinparam roundcorner 6
+skinparam usecase {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1D2939
+  FontColor #1D2939
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam package {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+  FontColor #1D2939
+}
+skinparam component {
+  BackgroundColor #EEF3FF
+  BorderColor #3155E0
+  FontColor #1D2939
+}
+skinparam node {
+  BackgroundColor #F8FAFF
+  BorderColor #9AA9D6
+}
+skinparam database {
+  BackgroundColor #F2F6FF
+  BorderColor #3155E0
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3155E0
+  HeaderBackgroundColor #EEF3FF
+  FontColor #1D2939
+  ArrowColor #3155E0
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #C08A2E
+}
+
+skinparam defaultFontSize 11
+skinparam nodesep 14
+skinparam ranksep 26
+skinparam classAttributeIconSize 0
+hide empty members
+
+class User <<实体>> {
+  - id : Long
+  - username : String
+  - nickname : String
+  - role : Integer
+}
+
+class Resume <<实体>> {
+  - id : Long
+  - userId : Long
+  - resumeName : String
+  - status : Integer
+}
+
+class InterviewSession <<实体>> {
+  - id : Long
+  - userId : Long
+  - jobTitle : String
+  - status : Integer
+  - totalScore : Integer
+}
+
+class InterviewMessage <<实体>> {
+  - id : Long
+  - sessionId : Long
+  - role : String
+  - content : String
+}
+
+class CommunityPost <<实体>> {
+  - id : Long
+  - userId : Long
+  - title : String
+  - likeCount : Integer
+}
+
+class MemberOrder <<实体>> {
+  - id : Long
+  - userId : Long
+  - orderNo : String
+  - payStatus : Integer
+}
+
+User "1" --> "*" Resume : 拥有
+User "1" --> "*" InterviewSession : 发起
+User "1" --> "*" MemberOrder : 下单
+User "1" --> "*" CommunityPost : 发布
+InterviewSession "1" --> "*" InterviewMessage : 包含
+@enduml
